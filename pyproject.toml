@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "echonest-local"
+version = "0.1.0"
+description = "Local, provenance-aware music analysis inspired by The Echo Nest"
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{name = "Resonance Commons contributors"}]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "essentia-tensorflow==2.1b6.dev1389",
+  "librosa==0.11.0",
+  "numpy==1.26.4",
+  "scipy==1.16.3",
+  "numba==0.61.2",
+  "soundfile>=0.12,<1",
+  "platformdirs>=4,<5",
+  "requests>=2.32,<3",
+]
+
+[project.scripts]
+echonest-local = "echonest_local.cli:main"
+
+[project.urls]
+Repository = "https://github.com/resonance-commons/audio-analysis"
+Issues = "https://github.com/resonance-commons/audio-analysis/issues"
+Documentation = "https://github.com/resonance-commons/audio-analysis#readme"
+
+[dependency-groups]
+dev = [
+    "pytest==8.4.2",
+    "ruff==0.14.10",
+]
+
+[tool.pytest.ini_options]
+addopts = "--strict-config --strict-markers"
+testpaths = ["tests"]
+markers = ["models: real pretrained-model inference (requires downloaded weights)"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+# TensorFlow environment settings must precede its native imports.
+"src/echonest_local/dsp.py" = ["E402"]

@@ -1,0 +1,30 @@
+name: Feature or design proposal
+description: Propose a concrete improvement or contract change
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and intended user
+      description: Describe a concrete need and why it belongs in the audio-analysis component.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior and alternatives
+      description: Identify an existing layer/dependency that can own it; explain any new abstraction or dependency.
+    validations:
+      required: true
+  - type: textarea
+    id: contracts
+    attributes:
+      label: Compatibility and coordination
+      description: Describe API/JSON fields, units, migrations, related issues/PRs and consumers in other repositories.
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validation, data and licensing
+      description: How would success be measured? For models/datasets, include provenance, licensing and appropriate evaluation data. Note resource costs and known limitations.
+    validations:
+      required: true

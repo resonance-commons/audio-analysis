@@ -1,0 +1,3 @@
+# Initial maintainer; expand ownership when active domain maintainers join.
+# Review routing does not require impossible self-approval during bootstrap.
+* @EdwinDayot

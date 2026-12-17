@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible failure or incorrect result
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For vulnerabilities, use Security → Report a vulnerability instead.
+        Do not upload private recordings, secrets or audio you cannot redistribute.
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and observed behavior
+      description: Explain the difference, including affected fields and units if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Include commands or a small synthetic signal. For external audio, identify the source and license; do not upload it without redistribution rights.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Commit/version, OS and architecture, Python, uv, FFmpeg, command flags and signal-only/neural mode. Include the model filename/hash for model issues.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs, output and evidence
+      description: Redact private metadata and paths. Explain how an expected numerical result was established, rather than treating a proxy score as ground truth.
