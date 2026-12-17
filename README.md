@@ -33,7 +33,7 @@ uv run --locked audio-analysis analyze "/chemin/vers/morceau.mp3" -o analyse-neu
 
 `fetch-models` télécharge environ **38,4 Mo** de poids une seule fois et vérifie leurs SHA-256. Les analyses suivantes fonctionnent hors ligne et n’envoient aucun audio. Le cache par défaut se trouve dans `~/Library/Caches/audio-analysis` sur macOS ; `--models-dir DOSSIER` permet de choisir un autre emplacement, pour les deux commandes.
 
-WAV, FLAC, MP3, Ogg/Vorbis/Opus, M4A/AAC, AIFF et quelques autres conteneurs gérés par FFmpeg sont acceptés. Une seule piste audio est analysée, la première. Les accès réseau du décodeur sont désactivés. Durée admise : 1 seconde à 30 minutes ; les très courts extraits donnent des estimations fragiles. `--max-duration 300` impose une limite plus courte et **rejette** les fichiers trop longs sans les tronquer.
+WAV, FLAC, MP3, Ogg/Vorbis/Opus, M4A/AAC, AIFF et quelques autres conteneurs gérés par FFmpeg sont acceptés. Une seule piste audio est analysée, la première. Les accès réseau du décodeur sont désactivés. La limite par défaut est de 30 minutes ; `--max-duration 3600` autorise explicitement une piste complète jusqu’à une heure. Les très courts extraits donnent des estimations fragiles. `--max-duration 300` impose une limite plus courte et **rejette** les fichiers trop longs sans les tronquer. Les longs titres demandent davantage de mémoire et de temps de calcul.
 
 Sans `-o`, le JSON est écrit sur stdout. Une sortie existante est refusée, y compris si c’est le fichier d’entrée. `--signal-only` exécute uniquement l’analyse du signal, sans poids neuronaux.
 

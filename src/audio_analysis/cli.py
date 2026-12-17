@@ -6,6 +6,7 @@ import tempfile
 from pathlib import Path
 
 from . import AnalysisError, __version__, analyze
+from .audio import MAX_DURATION_SECONDS
 from .models import fetch
 
 
@@ -53,7 +54,7 @@ def main(argv=None):
         "--max-duration",
         type=float,
         default=1800,
-        help="Limite en secondes, 1–1800 (défaut : 1800).",
+        help=f"Limite en secondes, 1–{MAX_DURATION_SECONDS} (défaut : 1800).",
     )
     args = parser.parse_args(argv)
     try:

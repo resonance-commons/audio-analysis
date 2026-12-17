@@ -2,7 +2,7 @@
 
 ## Usage et architecture
 
-Entrée : une piste audio locale de 1 à 1800 secondes. Sortie : un JSON versionné contenant mesures, estimations, méthodes, unités, avertissements et champs indisponibles. Usage prévu : exploration et indexation musicale locale. Aucune identité d’artiste n’est inférée.
+Entrée : une piste audio locale d’au moins une seconde, limitée par défaut à 1800 secondes ; une limite explicite jusqu’à 3600 secondes permet de traiter les longs enregistrements complets. La borne de décodage reste contrôlée et les fichiers plus longs sont rejetés sans troncature. Le traitement en mémoire nécessite davantage de ressources pour ces titres. Sortie : un JSON versionné contenant mesures, estimations, méthodes, unités, avertissements et champs indisponibles. Usage prévu : exploration et indexation musicale locale. Aucune identité d’artiste n’est inférée.
 
 Ce système assemble des modèles préentraînés et des algorithmes de traitement du signal. Il n’entraîne pas de nouvelles têtes à partir de cibles Echo Nest : aucun corpus audio annoté par ce service n’a été fourni. Ce choix évite de présenter des règles manuelles comme un modèle entraîné.
 

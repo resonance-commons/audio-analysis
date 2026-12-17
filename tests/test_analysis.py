@@ -90,7 +90,7 @@ def test_silence_does_not_invent_music(tmp_path):
     json.dumps(result, allow_nan=False)
 
 
-@pytest.mark.parametrize("value", [0, -1, 1801, float("nan"), float("inf")])
+@pytest.mark.parametrize("value", [0, -1, 3601, float("nan"), float("inf")])
 def test_duration_limit_validation(pulse_file, value):
     with pytest.raises(AnalysisError, match="durée maximale"):
         with decode(pulse_file, value):
@@ -101,6 +101,11 @@ def test_duration_limit_rejects_instead_of_truncating(pulse_file):
     with pytest.raises(AnalysisError, match="dépasse"):
         with decode(pulse_file, 2):
             pass
+
+
+def test_explicit_one_hour_limit_is_supported(pulse_file):
+    with decode(pulse_file, 3600) as audio:
+        assert audio.duration == pytest.approx(24)
 
 
 def test_invalid_and_short_inputs(tmp_path):

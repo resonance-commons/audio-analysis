@@ -16,6 +16,7 @@ import soundfile as sf
 from . import AnalysisError
 
 SAMPLE_RATE = 44100
+MAX_DURATION_SECONDS = 3600
 FORMATS = "wav,flac,mp3,mov,ogg,aac,aiff,matroska,webm,ape,wv"
 
 
@@ -47,8 +48,10 @@ def _run(command, timeout):
 
 @contextmanager
 def decode(path, max_duration):
-    if not math.isfinite(max_duration) or not 1 <= max_duration <= 1800:
-        raise AnalysisError("La durée maximale doit être comprise entre 1 et 1800 secondes.")
+    if not math.isfinite(max_duration) or not 1 <= max_duration <= MAX_DURATION_SECONDS:
+        raise AnalysisError(
+            f"La durée maximale doit être comprise entre 1 et {MAX_DURATION_SECONDS} secondes."
+        )
     path = Path(path).expanduser().resolve()
     if not path.is_file():
         raise AnalysisError(f"Fichier introuvable : {path}")
