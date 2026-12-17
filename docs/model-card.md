@@ -31,11 +31,15 @@ Les métadonnées et SHA-256 des poids sont embarqués dans le manifeste. Les sc
 
 Les sorties de classification ne sont pas des probabilités calibrées sur la bibliothèque de l’utilisateur. Leur valeur moyenne ne représente pas nécessairement la proportion de secondes contenant un événement. Les styles et tags ne sont pas exclusifs ; leurs scores ne somment pas à 1.
 
+Le schéma JSON 1.1.0 ajoute des [statistiques de classification](statistics.md) calculées sans poids neuronaux : distributions spectrales et MFCC, dynamique RMS, densité d’attaques, variation des intervalles de pulsation et répartition chromatique. Il expose aussi la moyenne des embeddings Discogs-EffNet, normalisée L2, en mode neuronal. Cette représentation peut servir de base à une similarité cosinus ; sa qualité de recherche n’a pas été évaluée et ses dimensions ne sont pas des étiquettes interprétables. Les vecteurs ne sont comparables qu’à modèle, empreinte, prétraitement et agrégation identiques.
+
 ## Vérifications réalisées
 
 Environnement : macOS Apple Silicon, Python 3.12, Essentia TensorFlow `2.1b6.dev1389`, librosa `0.11.0`, NumPy `1.26.4`, SciPy `1.16.3`, Numba `0.61.2`. Les versions numériques sont fixées pour éviter les incompatibilités natives observées pendant les essais ; l’environnement complet est enregistré dans `uv.lock`.
 
 La suite automatisée vérifie un signal synthétique à 120 BPM en do majeur, les intervalles temporels et dimensions, les entrées silencieuses/invalides/trop courtes/trop longues, les modèles absents/corrompus, la publication du JSON sans écrasement et sans valeurs non finies. Le test neuronal exécute les sept modèles réels sur une seconde, en interdisant les connexions réseau Python.
+
+Les nouvelles statistiques sont vérifiées sur une sinusoïde de 440 Hz, un doublement de son amplitude, du bruit blanc déterministe et un changement d’amplitude d’un facteur dix. Ces tests contrôlent notamment la fréquence spectrale, le facteur de crête d’environ 3,01 dB, l’écart de niveau d’environ 6,02 dB et une plage RMS de 20 dB. Ils valident des propriétés mesurables, pas une précision de classification de genres. Le test neuronal vérifie également la dimension 1280 et la norme L2 du vecteur exporté.
 
 Trois enregistrements réels ont également été analysés : une boucle de trompette, un extrait de livre parlé et un enregistrement de la Danse hongroise nº 5 de Brahms. Les JSON complets et les attributions sont dans [examples](../examples/). Ils vérifient le fonctionnement des chemins d’inférence et montrent leurs limites. Ils ne constituent **pas** un benchmark de précision musicale.
 

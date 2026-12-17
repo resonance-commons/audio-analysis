@@ -99,6 +99,16 @@ def predict(samples, paths):
     effnet_embeddings = es.TensorflowPredictEffnetDiscogs(
         **effnet_options, output="PartitionedCall:1"
     )(audio)
+    mean_embedding = _mean_predictions(effnet_embeddings, 1280).astype(np.float64)
+    embedding_norm = float(np.linalg.norm(mean_embedding))
+    embedding = None
+    if embedding_norm > 0:
+        embedding = {
+            "model_id": "effnet",
+            "dimensions": 1280,
+            "aggregation": "mean_patch_embeddings_then_l2_normalize",
+            "values": (mean_embedding / embedding_norm).tolist(),
+        }
     scores = {}
     for key, label in (
         ("acoustic", "acoustic"),
@@ -152,6 +162,7 @@ def predict(samples, paths):
     }
     return {
         "scores": scores,
+        "embedding": embedding,
         "audio_events": presence,
         "tags": sorted(
             ({"tag": label, "score": float(value)} for label, value in zip(labels, tag_scores)),

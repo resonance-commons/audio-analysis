@@ -4,3 +4,4 @@
 *.flac binary
 *.mp3 binary
 *.ogg binary
+examples/*.json linguist-generated=true

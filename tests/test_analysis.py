@@ -61,6 +61,9 @@ def test_known_signal_and_contract_offline(pulse_file, monkeypatch):
     assert summary["time_signature"] is None
     assert result["bars"] == []
     assert result["perceptual"] is None
+    assert result["schema_version"] == "1.1.0"
+    assert 1 <= result["statistics"]["rhythm"]["onsets_per_second"] <= 3
+    assert result["statistics"]["rhythm"]["beat_interval_cv"] < 0.15
     for name in ("beats", "segments", "sections"):
         assert_intervals(result[name], 24, cover=name != "beats")
     for segment in result["segments"]:
@@ -79,6 +82,11 @@ def test_silence_does_not_invent_music(tmp_path):
     assert result["audio_summary"]["key"] is None
     assert result["beats"] == result["segments"] == []
     assert result["warnings"]
+    stats = result["statistics"]
+    assert stats["spectral"] is stats["tonal"] is stats["rhythm"] is None
+    assert stats["dynamics"]["crest_factor_db"] is None
+    assert stats["dynamics"]["rms_level_dbfs"] is None
+    assert stats["dynamics"]["active_rms_window_fraction"] == 0
     json.dumps(result, allow_nan=False)
 
 
@@ -191,6 +199,10 @@ def test_pretrained_models_run_offline_on_short_audio(pulse_file, tmp_path, monk
     assert len(perceptual["tags"]) == 50
     assert len(perceptual["genres"]) == 400
     assert len(perceptual["models"]) == 7
+    embedding = perceptual["embedding"]
+    assert embedding["dimensions"] == len(embedding["values"]) == 1280
+    assert np.linalg.norm(embedding["values"]) == pytest.approx(1, abs=1e-6)
+    assert np.isfinite(embedding["values"]).all()
     assert result["audio_summary"]["energy"] is None
     assert result["audio_summary"]["liveness"] is None
     assert result["audio_summary"]["speechiness"] is None

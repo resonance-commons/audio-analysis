@@ -42,6 +42,7 @@ from audio_analysis import analyze
 
 resultat = analyze("morceau.flac", signal_only=True)
 print(resultat["audio_summary"])
+print(resultat["statistics"])
 ```
 
 ## Résultat
@@ -57,10 +58,14 @@ print(resultat["audio_summary"])
 | Pulsations, segments, sections, fondus | Détection temporelle ; sections sans étiquettes couplet/refrain |
 | Hauteurs et timbre des segments | Chroma de 12 notes et MFCC de 12 dimensions |
 | Métadonnées intégrées | Lecture des tags ; identité non vérifiée |
+| Statistiques spectrales, dynamiques, rythmiques et tonales | Calcul local, disponible en mode `--signal-only` ; voir [les descripteurs](docs/statistics.md) |
+| Embedding audio pour la similarité | Optionnel : vecteur Discogs-EffNet de 1280 dimensions normalisé L2 ; même modèle et prétraitement requis pour comparer des pistes |
 
 `audio_summary` utilise des noms familiers d’Echo Nest. Les champs `energy`, `speechiness`, `liveness` et `time_signature` restent **null**, avec une explication dans `unavailable`. `bars` et `tatums` restent vides faute d’estimateur validé. L’activation DEAM n’est pas renommée « énergie » ; des applaudissements ne prouvent pas une captation live. Les données de catalogue, biographies, popularité, recommandations et identités acoustiques ne sont pas déduites du fichier.
 
 Les méthodes et unités figurent dans `provenance`. `confidence: null` signifie qu’aucune probabilité de confiance calibrée n’est disponible. Les scores bruts du détecteur de pulsation et de tonalité se trouvent dans `diagnostics`. Les coefficients de timbre ne sont **pas** dans la base propriétaire d’Echo Nest. Un silence ne reçoit pas de tonalité, de tempo ou de prédiction perceptive arbitraire.
+
+Le schéma JSON **1.1.0** ajoute `statistics` et, en mode neuronal, `perceptual.embedding`. Il conserve les champs précédents. Les distributions résument moyenne, écart-type et quantiles ; les niveaux restent en dBFS, pas LUFS. Ces caractéristiques peuvent alimenter une classification ou une recherche de similarité ; elles ne constituent pas à elles seules un système de recommandation personnalisé.
 
 Les [exemples JSON](examples/) proviennent d’enregistrements réels de trompette, de parole et de Brahms. Voir [la fiche du modèle](docs/model-card.md) pour l’architecture, la validation et les limites.
 

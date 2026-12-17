@@ -23,7 +23,7 @@ The diagram describes responsibilities, not a requirement for additional interfa
 | --- | --- | --- |
 | Public Python entry point | `src/audio_analysis/__init__.py` | `analyze()` and actionable `AnalysisError` |
 | Local media input | `audio.py` | No remote protocols, duration/resource bounds, finite samples, original tags treated as unverified |
-| Numerical descriptors | `dsp.py` | Explicit 44.1 kHz timebase, 22.05 kHz spectral path, bounded intervals, no fabricated confidence |
+| Numerical descriptors | `dsp.py` | Explicit 44.1 kHz timebase, 22.05 kHz spectral path, bounded intervals, spectral/dynamic/rhythmic/tonal statistics, no fabricated confidence |
 | Artifacts and neural estimates | `models.py` + `models.lock.json` | Explicit download, SHA-256/size checks, 16 kHz model input, exact preprocessing/tensor/class metadata |
 | Result assembly | `analyzer.py` | Schema version, units, provenance, warnings and unavailable fields |
 | Terminal and file publication | `cli.py` | JSON-only stdout, errors on stderr, atomic publication without overwriting a target |
@@ -31,3 +31,5 @@ The diagram describes responsibilities, not a requirement for additional interfa
 Native Essentia/TensorFlow imports have ordering constraints: environment settings must precede native initialization. That is why `dsp.py` has a targeted Ruff import-position exception and `analyzer.py` preserves its local import order. Avoid moving these imports as a cosmetic cleanup.
 
 The [system card](model-card.md) describes model architecture, known failures and validation. [Echo Nest research](echo-nest.md) documents the historical API and differences. These documents are currently in French. [Development rules](development.md) define the contracts changes must preserve.
+
+[Statistics](statistics.md) documents the additional schema 1.1.0 descriptors and optional normalized embedding. Statistics reuse the already computed spectrum, chroma, MFCC, onsets, beats and RMS envelope; they do not create another decoding pipeline or download any model.

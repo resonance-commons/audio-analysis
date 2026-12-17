@@ -45,7 +45,7 @@ def analyze(path, *, models_dir=None, signal_only=False, max_duration=1800):
                     "Signal-only mode or near-silent input; no learned estimate produced."
                 )
         return {
-            "schema_version": "1.0.0",
+            "schema_version": "1.1.0",
             "analyzer": {
                 "name": "audio-analysis",
                 "version": __version__,
@@ -73,6 +73,13 @@ def analyze(path, *, models_dir=None, signal_only=False, max_duration=1800):
                 "sections": "Essentia SBic on approximately 1-second MFCC means; statistical changes, no verse/chorus labels",
                 "fades": "Essentia FadeDetection on 4 Hz RMS; null if no edge fade detected",
                 "confidence": "Interval confidence is null; raw tracker confidence and key strength are diagnostic scores, not probabilities",
+                "statistics": {
+                    "spectral": "librosa Hann STFT, 2048 samples / 512 hop at 22050 Hz; frames with windowed RMS above -100 dBFS; distributions report population std and p05/p50/p95; rolloff uses 85% power; contrast uses magnitude",
+                    "dynamics": "Mono 44100 Hz samples; sample peak/RMS crest; non-overlapping 0.25 s RMS windows above -100 dBFS (last window may be shorter); p95-p05 range is not EBU R128 LRA or LUFS",
+                    "rhythm": "Detected onsets per second and observed beat intervals; coefficient of variation is std/mean, not confidence or a calibrated danceability score",
+                    "tonal": "Mean active-frame C-first chroma normalized to sum 1; Shannon entropy divided by log2(12); concentration is not key confidence",
+                    "embedding": "Optional Discogs-EffNet 1280-dimensional mean-patch embedding, L2 normalized; compare only with the same model hash/preprocessing/aggregation; zero-norm vectors are null; similarity quality is not yet benchmarked",
+                },
             },
             "unavailable": unavailable,
             "warnings": audio.warnings + notices,
