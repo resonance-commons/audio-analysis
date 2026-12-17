@@ -60,4 +60,4 @@ Les champs sans modèle suffisamment adapté sont exposés comme indisponibles. 
 - [Meter d’Essentia](https://essentia.upf.edu/reference/std_Meter.html) : indiqué expérimental, non évalué, déconseillé. Il n’est pas utilisé pour remplir artificiellement `time_signature`.
 - [Licences d’Essentia et de ses modèles](https://essentia.upf.edu/licensing_information.html).
 
-Les URL, classes, métadonnées des sept modèles et empreintes de leurs poids sont conservées dans [models.lock.json](../src/echonest_local/models.lock.json).
+Les URL, classes, métadonnées des sept modèles et empreintes de leurs poids sont conservées dans [models.lock.json](../src/audio_analysis/models.lock.json).

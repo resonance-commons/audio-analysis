@@ -21,7 +21,7 @@ The diagram describes responsibilities, not a requirement for additional interfa
 
 | Boundary | Owner | Main constraints |
 | --- | --- | --- |
-| Public Python entry point | `src/echonest_local/__init__.py` | `analyze()` and actionable `AnalysisError` |
+| Public Python entry point | `src/audio_analysis/__init__.py` | `analyze()` and actionable `AnalysisError` |
 | Local media input | `audio.py` | No remote protocols, duration/resource bounds, finite samples, original tags treated as unverified |
 | Numerical descriptors | `dsp.py` | Explicit 44.1 kHz timebase, 22.05 kHz spectral path, bounded intervals, no fabricated confidence |
 | Artifacts and neural estimates | `models.py` + `models.lock.json` | Explicit download, SHA-256/size checks, 16 kHz model input, exact preprocessing/tensor/class metadata |

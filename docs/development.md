@@ -26,7 +26,7 @@ SOLID does not require class hierarchies, a service container or a plugin framew
 
 ## Contracts and independent repositories
 
-`echonest_local.analyze()` and the `echonest-local` CLI are the current public interfaces. Their historical names are retained for compatibility; the GitHub repository is named `audio-analysis`. Coordinate a rename as an explicit compatibility change.
+`audio_analysis.analyze()` and the `audio-analysis` CLI are the public interfaces. The GitHub repository is named `audio-analysis`. Coordinate a public rename as an explicit compatibility change.
 
 Package versions follow Semantic Versioning. Before 1.0, breaking package/API changes require a minor version bump and migration notes; patches must preserve compatibility. The JSON `schema_version` is a separate contract: changes to field meaning, units, required structure or removal require a schema major bump and a migration explanation. Additive optional fields may increment the schema minor version; consumers should tolerate unknown fields. Corrections that change numerical results must be documented even when the schema stays compatible.
 

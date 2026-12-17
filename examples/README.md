@@ -13,5 +13,5 @@ Les notices d’origine sont disponibles à la même URL audio en remplaçant `.
 Pour reproduire un exemple, télécharger explicitement l’audio choisi, puis lancer :
 
 ```sh
-uv run --locked echonest-local analyze fichier.ogg -o nouvel-exemple.json
+uv run --locked audio-analysis analyze fichier.ogg -o nouvel-exemple.json
 ```

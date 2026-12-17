@@ -79,7 +79,7 @@ def decode(path, max_duration):
     if reported is not None and float(reported) > max_duration + 0.1:
         raise AnalysisError(f"La piste dépasse la limite de {max_duration:g} secondes.")
     # Bound decoded output too: container duration metadata is not authoritative.
-    with tempfile.TemporaryDirectory(prefix="echonest-local-") as directory:
+    with tempfile.TemporaryDirectory(prefix="audio-analysis-") as directory:
         target = Path(directory) / "decoded.wav"
         _run(
             [

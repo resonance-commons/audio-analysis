@@ -15,11 +15,11 @@ from .audio import file_hash
 
 
 def manifest():
-    return json.loads(files("echonest_local").joinpath("models.lock.json").read_text())
+    return json.loads(files("audio_analysis").joinpath("models.lock.json").read_text())
 
 
 def model_directory(directory=None):
-    return Path(directory).expanduser() if directory else user_cache_path("echonest-local")
+    return Path(directory).expanduser() if directory else user_cache_path("audio-analysis")
 
 
 def verified_paths(directory=None):
@@ -30,7 +30,7 @@ def verified_paths(directory=None):
         if not path.is_file() or file_hash(path) != spec["sha256"]:
             raise AnalysisError(
                 f"Modèle absent ou corrompu : {path}. "
-                "Exécutez echonest-local fetch-models avec le même --models-dir."
+                "Exécutez audio-analysis fetch-models avec le même --models-dir."
             )
         paths[key] = str(path)
     return paths

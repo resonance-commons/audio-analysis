@@ -7,10 +7,10 @@ import pytest
 import requests
 import soundfile as sf
 
-from echonest_local import AnalysisError, analyze
-from echonest_local.audio import decode
-from echonest_local.cli import main, write_json
-from echonest_local.models import manifest, verified_paths
+from audio_analysis import AnalysisError, analyze
+from audio_analysis.audio import decode
+from audio_analysis.cli import main, write_json
+from audio_analysis.models import manifest, verified_paths
 
 
 @pytest.fixture(scope="module")

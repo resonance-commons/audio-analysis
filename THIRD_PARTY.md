@@ -1,6 +1,6 @@
 # Dépendances et modèles
 
-Le code original de ce dépôt est sous [AGPL-3.0-or-later](LICENSE). Cette licence ne remplace pas les conditions des éléments tiers. Le manifeste `src/echonest_local/models.lock.json` conserve des descriptions, citations et listes de classes issues des métadonnées amont ; elles restent attribuées à leurs auteurs et soumises à leurs conditions d’origine. Les poids optionnels ne sont pas open source et ne sont pas distribués ici.
+Le code original de ce dépôt est sous [AGPL-3.0-or-later](LICENSE). Cette licence ne remplace pas les conditions des éléments tiers. Le manifeste `src/audio_analysis/models.lock.json` conserve des descriptions, citations et listes de classes issues des métadonnées amont ; elles restent attribuées à leurs auteurs et soumises à leurs conditions d’origine. Les poids optionnels ne sont pas open source et ne sont pas distribués ici.
 
 Les auteurs et notices d’origine restent ceux des projets en lien. Les poids ne sont pas inclus dans ce dépôt ; `fetch-models` les récupère depuis le serveur officiel et vérifie les empreintes du manifeste.
 

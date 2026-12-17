@@ -37,7 +37,7 @@ The baseline suite uses synthetic audio and makes no model download. Package ins
 For a change to neural inference, model loading, resampling or the model manifest, also run:
 
 ```sh
-uv run --locked echonest-local fetch-models
+uv run --locked audio-analysis fetch-models
 uv run --locked pytest -q
 ```
 

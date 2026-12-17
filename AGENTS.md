@@ -4,7 +4,7 @@ These instructions apply throughout this repository. User instructions and the a
 
 ## Scope and ownership
 
-- This repository is `resonance-commons/audio-analysis`; the existing package/CLI names remain `echonest_local` / `echonest-local`. Do not rename the public surface as incidental cleanup.
+- This repository is `resonance-commons/audio-analysis`; its package/CLI names are `audio_analysis` / `audio-analysis`. Coordinate any public rename explicitly rather than as incidental cleanup.
 - Trace the affected behavior, callers and invariants before editing. Prefer existing behavior, its responsible owner or an installed dependency before writing new code. Apply SOLID through clear responsibilities, not speculative interfaces or services.
 - Keep catalog integration, user profiles and recommendation policy out of this component. Record relevant cross-repository dependencies without assuming sibling repositories exist locally.
 - Do the requested work and routine reversible verification without repeatedly asking permission. Ask only when missing information or a material public, security, data, billing or hard-to-reverse choice truly blocks the task. Existing authorization persists.
@@ -34,7 +34,7 @@ uv run --locked pytest -q -m 'not models'
 uv build --wheel
 ```
 
-For neural inference, model-loading, resampling or manifest changes, also run `uv run --locked echonest-local fetch-models` and `uv run --locked pytest -q` when the task permits downloading the restricted weights. If the required weights are already present, reuse them. Never claim the opt-in tests passed when they were skipped. Do not replace meaningful tests with mocks just to make CI green, or relax a failing assertion without investigating the behavior.
+For neural inference, model-loading, resampling or manifest changes, also run `uv run --locked audio-analysis fetch-models` and `uv run --locked pytest -q` when the task permits downloading the restricted weights. If the required weights are already present, reuse them. Never claim the opt-in tests passed when they were skipped. Do not replace meaningful tests with mocks just to make CI green, or relax a failing assertion without investigating the behavior.
 
 Use Ruff's formatter; avoid unrelated formatting churn. Add a regression test for a functional fix and run the smallest sufficient validation. Update usage/contracts, the model card and third-party notices when their respective behavior or licensing changes. Documentation-only edits need link/content checks, not tests that mirror the prose.
 

@@ -3,6 +3,45 @@ revision = 3
 requires-python = "==3.12.*"
 
 [[package]]
+name = "audio-analysis"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "essentia-tensorflow" },
+    { name = "librosa" },
+    { name = "numba" },
+    { name = "numpy" },
+    { name = "platformdirs" },
+    { name = "requests" },
+    { name = "scipy" },
+    { name = "soundfile" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "pytest" },
+    { name = "ruff" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "essentia-tensorflow", specifier = "==2.1b6.dev1389" },
+    { name = "librosa", specifier = "==0.11.0" },
+    { name = "numba", specifier = "==0.61.2" },
+    { name = "numpy", specifier = "==1.26.4" },
+    { name = "platformdirs", specifier = ">=4,<5" },
+    { name = "requests", specifier = ">=2.32,<3" },
+    { name = "scipy", specifier = "==1.16.3" },
+    { name = "soundfile", specifier = ">=0.12,<1" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest", specifier = "==8.4.2" },
+    { name = "ruff", specifier = "==0.14.10" },
+]
+
+[[package]]
 name = "audioread"
 version = "3.1.0"
 source = { registry = "https://pypi.org/simple" }
@@ -109,45 +148,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/4e/a2/dc08c667e7e51cb035ffab38ae98d7d0f249092591130db4f67dc26b0021/decorator-5.3.2.tar.gz", hash = "sha256:d9883f1b8259e3bfc42565d0bc6fdc760012008552aa449f75efd2d48319b82b", size = 62733, upload-time = "2026-11-21T05:12:51.05Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c0/bb/03ad4489fe19a410fe0065bbfb5424d28455eac9115e9cee7a56b6b1ec37/decorator-5.3.2-py3-none-any.whl", hash = "sha256:d3fb2a434ac31e231d14175ecbda823d83f26b7e45270cd7cd4d0350264b79e2", size = 11830, upload-time = "2026-11-21T05:12:50.003Z" },
-]
-
-[[package]]
-name = "echonest-local"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "essentia-tensorflow" },
-    { name = "librosa" },
-    { name = "numba" },
-    { name = "numpy" },
-    { name = "platformdirs" },
-    { name = "requests" },
-    { name = "scipy" },
-    { name = "soundfile" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "pytest" },
-    { name = "ruff" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "essentia-tensorflow", specifier = "==2.1b6.dev1389" },
-    { name = "librosa", specifier = "==0.11.0" },
-    { name = "numba", specifier = "==0.61.2" },
-    { name = "numpy", specifier = "==1.26.4" },
-    { name = "platformdirs", specifier = ">=4,<5" },
-    { name = "requests", specifier = ">=2.32,<3" },
-    { name = "scipy", specifier = "==1.16.3" },
-    { name = "soundfile", specifier = ">=0.12,<1" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pytest", specifier = "==8.4.2" },
-    { name = "ruff", specifier = "==0.14.10" },
 ]
 
 [[package]]

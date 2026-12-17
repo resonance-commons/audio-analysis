@@ -74,6 +74,6 @@ jobs:
           sudo apt-get install -y -qq ffmpeg
           uv sync --locked --dev
       - name: Fetch optional weights explicitly and verify hashes
-        run: uv run --locked echonest-local fetch-models
+        run: uv run --locked audio-analysis fetch-models
       - name: Run complete suite with real model inference
         run: uv run --locked pytest -q

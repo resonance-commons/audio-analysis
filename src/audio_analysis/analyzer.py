@@ -47,7 +47,7 @@ def analyze(path, *, models_dir=None, signal_only=False, max_duration=1800):
         return {
             "schema_version": "1.0.0",
             "analyzer": {
-                "name": "echonest-local",
+                "name": "audio-analysis",
                 "version": __version__,
                 "essentia": essentia.__version__,
                 "python": platform.python_version(),

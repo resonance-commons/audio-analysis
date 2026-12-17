@@ -19,26 +19,26 @@ Depuis ce dossier, avec [uv](https://docs.astral.sh/uv/) et FFmpeg :
 git clone https://github.com/resonance-commons/audio-analysis.git
 cd audio-analysis
 uv sync --locked
-uv run --locked echonest-local analyze "/chemin/vers/morceau.flac" --signal-only -o analyse.json
+uv run --locked audio-analysis analyze "/chemin/vers/morceau.flac" --signal-only -o analyse.json
 ```
 
-Python 3.12 est requis. Les wheels Essentia fixés prennent en charge macOS 15+ Apple Silicon, macOS 14+ Intel et Linux x86_64 ; Windows et Linux ARM ne sont pas pris en charge par cet ensemble de dépendances. Installer FFmpeg avec `brew install ffmpeg` sur macOS ou `sudo apt-get install ffmpeg` sur Ubuntu. Le nom historique du paquet (`echonest_local`) et de la CLI (`echonest-local`) est conservé pour compatibilité.
+Python 3.12 est requis. Les wheels Essentia fixés prennent en charge macOS 15+ Apple Silicon, macOS 14+ Intel et Linux x86_64 ; Windows et Linux ARM ne sont pas pris en charge par cet ensemble de dépendances. Installer FFmpeg avec `brew install ffmpeg` sur macOS ou `sudo apt-get install ffmpeg` sur Ubuntu. Le paquet Python se nomme `audio_analysis` et la CLI `audio-analysis`.
 
 Pour activer l’inférence neuronale, consulter les conditions des poids MTG puis les télécharger explicitement :
 
 ```sh
-uv run --locked echonest-local fetch-models
-uv run --locked echonest-local analyze "/chemin/vers/morceau.mp3" -o analyse-neuronale.json
+uv run --locked audio-analysis fetch-models
+uv run --locked audio-analysis analyze "/chemin/vers/morceau.mp3" -o analyse-neuronale.json
 ```
 
-`fetch-models` télécharge environ **38,4 Mo** de poids une seule fois et vérifie leurs SHA-256. Les analyses suivantes fonctionnent hors ligne et n’envoient aucun audio. Le cache par défaut se trouve dans `~/Library/Caches/echonest-local` sur macOS ; `--models-dir DOSSIER` permet de choisir un autre emplacement, pour les deux commandes.
+`fetch-models` télécharge environ **38,4 Mo** de poids une seule fois et vérifie leurs SHA-256. Les analyses suivantes fonctionnent hors ligne et n’envoient aucun audio. Le cache par défaut se trouve dans `~/Library/Caches/audio-analysis` sur macOS ; `--models-dir DOSSIER` permet de choisir un autre emplacement, pour les deux commandes.
 
 WAV, FLAC, MP3, Ogg/Vorbis/Opus, M4A/AAC, AIFF et quelques autres conteneurs gérés par FFmpeg sont acceptés. Une seule piste audio est analysée, la première. Les accès réseau du décodeur sont désactivés. Durée admise : 1 seconde à 30 minutes ; les très courts extraits donnent des estimations fragiles. `--max-duration 300` impose une limite plus courte et **rejette** les fichiers trop longs sans les tronquer.
 
 Sans `-o`, le JSON est écrit sur stdout. Une sortie existante est refusée, y compris si c’est le fichier d’entrée. `--signal-only` exécute uniquement l’analyse du signal, sans poids neuronaux.
 
 ```python
-from echonest_local import analyze
+from audio_analysis import analyze
 
 resultat = analyze("morceau.flac", signal_only=True)
 print(resultat["audio_summary"])
@@ -87,7 +87,7 @@ uv build --wheel
 Pour les changements affectant les modèles, après consultation de leur licence :
 
 ```sh
-uv run --locked echonest-local fetch-models
+uv run --locked audio-analysis fetch-models
 uv run --locked pytest -q
 ```
 
