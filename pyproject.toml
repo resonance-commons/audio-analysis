@@ -33,7 +33,7 @@ Documentation = "https://github.com/resonance-commons/audio-analysis#readme"
 [dependency-groups]
 dev = [
     "pytest==8.4.2",
-    "ruff==0.14.10",
+    "ruff==0.17.7",
 ]
 
 [tool.pytest.ini_options]
