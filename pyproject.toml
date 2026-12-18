@@ -32,7 +32,7 @@ Documentation = "https://github.com/resonance-commons/audio-analysis#readme"
 
 [dependency-groups]
 dev = [
-    "pytest==8.4.2",
+    "pytest==9.2.0",
     "ruff==0.14.10",
 ]
 
